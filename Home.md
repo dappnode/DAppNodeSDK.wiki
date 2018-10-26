@@ -1,6 +1,6 @@
-# DAppNode @ Status hackaton
+# DAppNode SDK tutorial
 
-How to turn the Status-go server into a DAppNode package (DNP)
+This tutorial will show you how to turn the Status-go server into a DAppNode package (DNP)
 
 ## 1. Installing the tools
 ### 1.1 Pre-requisites
