@@ -1,5 +1,7 @@
 # DAppNode SDK tutorial
 
+![development flow](https://github.com/dappnode/DAppNodeSDK/blob/master/doc/DappnodeSdkFlow.png?raw=true)
+
 This tutorial will show you how to turn the Status-go server into a DAppNode package (DNP)
 
 ## 1. Installing the tools
