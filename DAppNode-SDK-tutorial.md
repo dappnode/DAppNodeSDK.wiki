@@ -54,6 +54,9 @@ $ dappnodesdk --help
 
 - A DNP is a docker container. It needs a docker-compose and a Dockerfile.
 - Let's start from the [status-go Dockerfile](https://github.com/status-im/status-go/blob/develop/_assets/build/Dockerfile)
+```
+git clone https://github.com/status-im/status-go.git
+```
 
 ### 3.1. Clone files
 First, we need to have access to the project files. To do so, add a git clone command after the first run
