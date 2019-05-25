@@ -52,6 +52,65 @@ $ dappnodesdk --help
 
 ## 3. Creating the DNP
 
+Creating a DNP involves dockerizing your decentralized application and using the existing provided services instead of other centralized providers. 
+
+**Note this step is completely specific to your DApp.** 
+
+A DNP project folder must contain these files:
+
+```
+.
+├── build/
+|   ├── Dockerfile
+|   └── src
+├── docker-compose.yml
+├── dappnode_package.json
+├── your-dnp-avatar.png
+```
+
+- A JSON manifest `dappnode_package.json` where the DNP's information and metadata are specified.
+```js
+{
+  "name": "your-dnp.public.dappnode.eth",
+  "version": "0.0.1",
+  "description": "Your amazing DNP",
+  "avatar": "/ipfs/QmQbwD61LSo9BGN6qfxPzEJQtuB1J9bvHXPcByWjMU3YyF",
+  "image": {
+    "path": "your-dnp.public.dappnode.eth_0.0.1.tar.xz",
+    "hash": "/ipfs/QmNi5ys4NgnyGPrbmTBt65tpEdNJcyu7KhA8ofXhkTu2Rk",
+    "size": 15174122,
+    ... # docker-compose rules
+  },
+  ...  # metadata
+}
+```
+- A bare-bones docker-compose.yml to build the docker image.
+```yaml
+version: '3.4'
+services:
+    your-dnp.public.dappnode.eth:
+        image: 'your-dnp.public.dappnode.eth:0.0.1'
+        build: ./build
+```
+- A build folder with the DNP's source code.
+- An avatar to be shown in the UI.
+
+### 3.1 Example DNPs
+
+- Simple DNP depending on Core DNPs [DAppNodePackage-vipnode](https://github.com/dappnode/DAppNodePackage-vipnode)
+- Blockchain Node [DAppNodePackage-goerli-geth](https://github.com/dappnode/DAppNodePackage-goerli-geth)
+- GoLang application [DAppNodePackage-swarm](https://github.com/dappnode/DAppNodePackage-swarm)
+- NodeJS application [DNP_ETHFORWARD](https://github.com/dappnode/DNP_ETHFORWARD)
+- Self-deployed P2P application [DAppNodePackage-matrix](https://github.com/dappnode/DAppNodePackage-matrix/blob/master/build/Dockerfile)
+
+#### 3.1.1 Vipnode DNP
+
+This example is chosen merely because it's simplicity and dependency on DAppNode's core DNPs. You can review the other DNP examples which contain other types of applications.
+
+The first step is to understand what your DApp needs and depends on. Let's do this for the Vipnode DApp.
+- It needs to connect to an Ethereum node via the JSON RPC to edit the whitelist of light nodes.
+- It needs to access the nodekey of the node to identify it.
+
 - A DNP is a docker container. It needs a docker-compose and a Dockerfile.
 - Let's start from the [status-go Dockerfile](https://github.com/status-im/status-go/blob/develop/_assets/build/Dockerfile)
 ```
