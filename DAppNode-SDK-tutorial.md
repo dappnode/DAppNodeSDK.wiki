@@ -1,3 +1,7 @@
+
+
+<p align="center"><img src="https://github.com/dappnode/DAppNodeSDK/raw/master/img/demo.gif?raw=true"/></p>
+
 This tutorial will show you how to turn the Status-go server into a DAppNode package (DNP)
 
 ## 1. Installing the tools
@@ -12,8 +16,17 @@ You will also need docker and docker-compose.
 
 Repo: [DAppNode SDK](https://github.com/dappnode/DAppNodeSDK)
 
+> Tip: If you are using npm 5.2 or higher, we recommend using npx to run packages globally.
 ```
-npm install -g @dappnode/dappnodesdk
+npx @dappnode/dappnodesdk
+```
+or
+```
+sudo npm install -g @dappnode/dappnodesdk
+```
+or
+```
+npm install --save-dev @dappnode/dappnodesdk
 ```
 
 ## 2. SDK introduction
@@ -151,6 +164,9 @@ vipnode (...) --nodekey=/app/.ethchain/network/key
 # Dockerfile's ENTRYPOINT
 vipnode (...) --payout=${PAYOUT_ADDRESS}
 ```
+> Admin UI view
+>
+> <img width="500" title="Edit ENV in the ADMIN UI" src='https://i.ibb.co/9sqfDsp/envvv-min.png' />
 
 With these lines, the DAppNode integration is completed. The rest of the code is inherited from the default Vipnode build and other necessary metadata.
 
