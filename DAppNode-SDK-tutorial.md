@@ -107,66 +107,36 @@ services:
 
 This example is chosen merely because it's simplicity and dependency on DAppNode's core DNPs. You can review the other DNP examples which contain other types of applications.
 
-The first step is to understand what your DApp needs and depends on. Let's do this for the Vipnode DApp.
-- It needs to connect to an Ethereum node via the JSON RPC to edit the whitelist of light nodes.
-- It needs to access the nodekey of the node to identify it.
+The first step is to understand what your DApp needs and depends on. Let's do this for the Vipnode DApp, an incentivization layer to connect fullnodes and lightnodes in exchange for micropayments based on successful connections duration.
+1. It needs to connect to an Ethereum node via the JSON RPC to edit the whitelist of light nodes.
+2. It needs to access the nodekey of the node to identify it.
 
-- A DNP is a docker container. It needs a docker-compose and a Dockerfile.
-- Let's start from the [status-go Dockerfile](https://github.com/status-im/status-go/blob/develop/_assets/build/Dockerfile)
+Note that Vipnode is a process that must be running permanently and with uninterrupted connection to the node. This is why Vipnode must be a DNP and cannot be a DWeb.
+
+Now it's time to translate the above two requirements:
+
+1. The Vipnode binary accepts a `--rpc` flag. We will use this to connect the DAppNode's full node available at the generalized url `my.ethchain.dnp.dappnode.eth`.
 ```
-git clone https://github.com/status-im/status-go.git
+# Dockerfile's ENTRYPOINT
+vipnode (...) --rpc=http://my.ethchain.dnp.dappnode.eth:8545
 ```
-
-### 3.1. Clone files
-First, we need to have access to the project files. To do so, add a git clone command after the first run
-```yaml
-RUN mkdir -p /go/src/github.com/status-im/status-go && \
-    git clone -b $TAG https://github.com/status-im/status-go.git /go/src/github.com/status-im/status-go
+2. Accessing the nodekey can be done by giving the Vipnode docker container access to the ethchain's volume via an external docker volume. The ethchain's volume name is `dncore_ethchaindnpdappnodeeth_data` so we must declare the external docker volume mapping in the manifest, and tell the binary where to find the nodekey
+```js
+# dappnode_package.json
+{
+  ...
+  "image": {
+    ...
+    "external_vol": [ "dncore_ethchaindnpdappnodeeth_data:/app/.ethchain:ro" ]
+  },
+}
 ```
-
-### 3.2. Allow access to my.status.public.dappnode.eth
-In order to be able to access the RPC we will grant access to any domain. The internal DAppNode bind will link my.status.dnp.dappnode.eth to the package.
-```yaml
-RUN cd /go/src/github.com/status-im/status-go && \
-    # Hack to allow terminal request to my.status.public.dappnode.eth
-    sed -i 's/localhost/*/g' node/node.go && \
-    make statusgo \
-    BUILD_TAGS="$build_tags" \
-    BUILD_FLAGS="$build_flags"
 ```
-
-### 3.3. Add config files
-Then, add specific config files. These configs will not be modifiable once the DNP is build and deployed. If a parameter has to be modified by the user, it should be an enviroment variable.
-```yaml
-COPY config.json /data/config.json
-COPY configMailServer.json /data/configMailServer.json
-COPY entrypoint.sh entrypoint.sh
-
-ENV STATUSD_MODE RELAY
+# Dockerfile's ENTRYPOINT
+vipnode (...) --nodekey=/app/.ethchain/network/key
 ```
 
-### 3.4. Write entrypoint
-The entrypoint is a switch between configs depending on the ENV `STATUSD_MODE`. If the user changes an env after installation, the package will restart and this script will be rerun
-
-`/entrypoint.sh`
-```bash
-#!/bin/sh
-
-# Default config file
-CONFIG_FILE=/data/config.json;
-
-# Check type
-if [ "$STATUSD_MODE" = "MAILSERVER" ];then
-    CONFIG_FILE=/data/configMailServer.json
-fi
-
-/usr/local/bin/statusd -register -log DEBUG -c $CONFIG_FILE -metrics
-```
-
-`Dockerfile`
-```yaml
-ENTRYPOINT ["/entrypoint.sh"]
-```
+With these lines, the DAppNode integration is completed. The rest of the code is inherited from the default Vipnode build and other necessary metadata.
 
 ## 4. Build
 
