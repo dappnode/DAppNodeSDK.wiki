@@ -110,6 +110,7 @@ This example is chosen merely because it's simplicity and dependency on DAppNode
 The first step is to understand what your DApp needs and depends on. Let's do this for the Vipnode DApp, an incentivization layer to connect fullnodes and lightnodes in exchange for micropayments based on successful connections duration.
 1. It needs to connect to an Ethereum node via the JSON RPC to edit the whitelist of light nodes.
 2. It needs to access the nodekey of the node to identify it.
+3. It needs a payout address to send the profits to.
 
 Note that Vipnode is a process that must be running permanently and with uninterrupted connection to the node. This is why Vipnode must be a DNP and cannot be a DWeb.
 
@@ -135,8 +136,81 @@ vipnode (...) --rpc=http://my.ethchain.dnp.dappnode.eth:8545
 # Dockerfile's ENTRYPOINT
 vipnode (...) --nodekey=/app/.ethchain/network/key
 ```
+3. The payout address must be editable on the fly by the user. To allow so, it must be declared as an ENV and then it will be shown in the ADMIN UI where the user can customize it at any point. To declare an ENV, add it in the manifest's field `image.environment` in array form and it will have an empty value as default. Then, consume the declared env in the Dockerfile's ENTRYPOINT.
+```js
+# dappnode_package.json
+{
+  ...
+  "image": {
+    ...
+    "environment": [ "PAYOUT_ADDRESS=" ]
+  },
+}
+```
+```
+# Dockerfile's ENTRYPOINT
+vipnode (...) --payout=${PAYOUT_ADDRESS}
+```
 
 With these lines, the DAppNode integration is completed. The rest of the code is inherited from the default Vipnode build and other necessary metadata.
+
+- Dockerfile: The rest of the file sets up a build environment, downloads the Vipnode source code, builds it and then copies the resulting binary to a new stage to reduce the image size.
+```Dockerfile
+### Build stage
+FROM golang:alpine3.9 AS build-env
+ENV VERSION v2.0
+# Install build deps
+RUN apk update && apk --no-cache add git gcc build-base
+# Get the source code
+RUN git clone -b ${VERSION} https://github.com/vipnode/vipnode.git
+
+WORKDIR /go/vipnode
+RUN go get -d -v
+RUN go mod download
+RUN GOOS=linux GOARCH=amd64 go build -ldflags="-w -s" -o vipnode
+
+### Final stage
+FROM alpine:3.9
+RUN apk update && apk --no-cache add ca-certificates
+WORKDIR /app
+COPY --from=build-env /go/vipnode/vipnode /usr/bin/
+ENTRYPOINT vipnode host --rpc=http://my.ethchain.dnp.dappnode.eth:8545 -vv --payout=${PAYOUT_ADDRESS} --nodekey=/app/.ethchain/network/key
+```
+- Manifest (dappnode_package.json): The rest of the file adds useful metadata for the user such as describing the DNP and useful links.
+```json
+{
+  "name": "vipnode.dnp.dappnode.eth",
+  "version": "0.0.1",
+  "description": "https://vipnode.org - Economic incentive for running Ethereum full nodes. The goal is to allow the Ethereum network to remain decentralized by creating a financial marketplace for more people to run full nodes and serve native light clients.",
+  "avatar": "/ipfs/Qmen3srZXEHncMM2RPsgVKkPbkJPTMN9SNFVEAQQY4a7Nf",
+  "type": "service",
+  "image": {
+    "path": "vipnode.dnp.dappnode.eth_0.0.1.tar.xz",
+    "hash": "/ipfs/QmfGTuPBxs641TBxf1tGkv6B5MxXDdMQan67iwpVykFAHe",
+    "size": 7844641,
+    "restart": "always",
+    "environment": [
+      "PAYOUT_ADDRESS="
+    ],
+    "external_vol": [
+      "dncore_ethchaindnpdappnodeeth_data:/app/.ethchain:ro"
+    ]
+  },
+  "author": "DAppNode Association <admin@dappnode.io> (https://github.com/dappnode)",
+  "license": "GPL-3.0",
+  "homepage": {
+    "homepage": "https://github.com/dappnode/DAppNodePackage-vipnode"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dappnode/DAppNodePackage-vipnode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dappnode/DAppNodePackage-vipnode/issues"
+  },
+  "dependencies": {}
+}
+```
 
 ## 4. Build
 
