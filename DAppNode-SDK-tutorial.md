@@ -4,6 +4,14 @@
 
 This tutorial will show you how to turn the Status-go server into a DAppNode package (DNP)
 
+1. [Installing the tools](#1-installing-the-tools)
+2. [SDK introduction](#2-sdk-introduction)
+3. [Creating the DNP](#3-creating-the-dnp)
+4. [Build](#4-build)
+5. [Publish](#5-publish)
+6. [Troubleshoot](#6-troubleshoot)
+
+
 ## 1. Installing the tools
 ### 1.1 Pre-requisites
 If you don’t have it installed yet, you need to install Node.js in your laptop.
@@ -255,3 +263,12 @@ $ dappnodesdk publish < patch | minor | mayor >
 for more information about versioning check [semver](https://semver.org/)
 
 Please take in account that the package version is not the internal version of the package you want to upload. We use Aragon package manager, and it only lets starting with version 1 and increment one by one. Valid initial versions are 1.0.0, 0.1.0 or 0.0.1
+
+---
+
+## 6. Troubleshoot
+
+### docker-compose build fails on Docker on Mac
+
+You must sign-in in your Docker on Mac account, see issue reference ([
+docker-compose can't handle when docker-credential-osxkeychain is gone · Issue #6517 · docker/compose](https://github.com/docker/compose/issues/6517))
