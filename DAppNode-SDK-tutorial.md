@@ -272,3 +272,5 @@ Please take in account that the package version is not the internal version of t
 
 You must sign-in in your Docker on Mac account, see issue reference ([
 docker-compose can't handle when docker-credential-osxkeychain is gone · Issue #6517 · docker/compose](https://github.com/docker/compose/issues/6517))
+- Open Docker menu
+- Click "Sign in / Create Docker ID". The Docker app will store the appropriate credentials in your Mac's keychain
