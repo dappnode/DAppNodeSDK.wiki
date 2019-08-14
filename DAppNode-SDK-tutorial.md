@@ -47,25 +47,33 @@ We have deployed a public APM (Aragon Package Manager) registry in which anyone 
 
 - Manifest
 
-[DAppNode-packages-manifest](https://github.com/dappnode/DAppNode/wiki/DAppNode-packages-manifest)
+[DAppNode Manifest Reference](https://dappnode.github.io/DAppNodeDocs/manifest-reference/)
 
 - Command line
 
 ```
 $ dappnodesdk --help
+Usage: dappnodesdk <command> [options]
 
-  Usage: dappnodesdk [options]
+Commands:
+  add_avatar       Upload .png avatar and add it to the manifest
+  build            Build a new version (only generates the ipfs hash)
+  gen_compose      Generate the docker-compose.yml from the manifest
+  gen_manifest     Generate the manifest from the docker-compose.yml
+  increase [type]  Increases the version defined in the manifest
+  init             Initialize a new DAppNodePackage (DNP) repository
+  next [type]      Compute the next release version from local
+  publish [type]   Publish a new version of the package in an Aragon Package
+                   Manager Repository
 
-  Options:
-
-    init            Initialize a new DAppNodePackage Repository
-    build           build a new version (only generates the ipfs hash)
-    publish <type>  Publish a new version of the package in an Aragon Package Manager Repository. Type: [ major | minor | patch ]
-    gen_manifest    Generate a new manifest based on a existing docker-compose.yml
-    gen_compose     Generate a new docker-compose.yml based on a existing dappnode_package.json
-    -h, --help      output usage information
-
+Options:
+  --directory, --dir  Change the base directory         [string] [default: "./"]
+  --silent            Silence output to terminal                       [boolean]
+  --verbose, --debug  Show more output to terminal                     [boolean]
+  -h, --help          Show help                                        [boolean]
+  -v, --version       Show version number                              [boolean]
 ```
+
 - Workflow
 <p align="center">
   <img src="https://github.com/dappnode/DAppNodeSDK/blob/3ce05459ec640e39adf56000375e835b1c6bb7ca/doc/DappnodeSdkFlow.png" alt="development workflow" width="250" />
