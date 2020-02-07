@@ -87,11 +87,11 @@ Now it's time to translate the above requirements into actual code. All DAppNode
 
 ### 2.1. Write the Dockerfile
 
-Extend official's Vipnode's docker image with custom options:
+Taking the official Vipnode docker image as the base, we will expand it with custom options:
 
-- Tell the Vipnode binary to connect to the DAppNode's fullnode at `http://my.ethchain.dnp.dappnode.eth:8545` with the option `--rpc` (A).
-- Tell the Vipnode binary where to find the node's key in the path of the volume that we will create latter in the docker-compose `/app/identity/nodekey` with the option `--nodekey` (B).
-- Set the payout address with an environment variable that will be injected at runtime by the setting the user provides in each installation. Set the flag `--payout` to the ENV variable `${PAYOUT_ADDRESS}` whose name must match the environment variable declared in the docker-compose (C)
+- A) Tell the Vipnode binary to connect to the DAppNode's fullnode at `http://my.ethchain.dnp.dappnode.eth:8545` with the option `--rpc`.
+- B) Tell the Vipnode binary where to find the node's key in the path of the volume that we will create later in the docker-compose `/app/identity/nodekey` with the option `--nodekey`.
+- C) Set the payout address with an environment variable that will be injected at runtime by the setting the user provides in each installation. Set the flag `--payout` to the ENV variable `${PAYOUT_ADDRESS}` whose name must match the environment variable declared in the docker-compose.
 
 ```Dockerfile
 FROM shazow/vipnode
@@ -107,7 +107,7 @@ With these lines, the DAppNode integration is completed. The rest of the code is
 
 Extend the boilerplate docker-compose with these configuration options:
 
-- Declare the environment variable `PAYOUT_ADDRESS` empty, which will be provided by the user during the installation.
+- Declare the environment variable `PAYOUT_ADDRESS` empty, which will be provided by the user during the installation through the setup wizard or later in the configuration tab of the package, where the Environment Variables can be changed.
 - Map the external volume of the DNP_ETHCHAIN `dncore_ethchaindnpdappnodeeth_identity` to the `/app/identity` path, which matches the path provided to the vipnode binary. Since we just need to read the key we make the volume read-only with `:ro`. Refer to the docker-compose documentation for the syntax used to declare the external volume.
 
 ```yaml
