@@ -284,7 +284,7 @@ Available `setup-target.json` options:
 
 Once the user has installed the package, they might need some help to start using it. This file will be shown right after a successful installation, when the user enters the installed package, and is dismissable. 
 
-You can use internal DAppNode links if applicable. The contents of this file will be rendered as markdown by https://github.com/rexxars/react-markdown.
+You can use internal DAppNode links if applicable, or guide the users to video tutorials you might have, external websites, etc. The contents of this file will be rendered as markdown by https://github.com/rexxars/react-markdown.
 
 
 #### `getting-started.md`
@@ -316,7 +316,7 @@ DAppNodePackage-vipnode.dnp.dappnode.eth/
 └── setup.schema.json
 ```
 
-The `dappnodesdk` build command will prepare the necessary files, build the docker image and upload the package directory to IPFS. The resulting IPFS hash will allow you to install and run the package without needing to create the APM Repo (more on that latter). This will allow you to test the package in any DAppNode before publishing the package. Make sure that you are connected to your DAppNode's VPN and run
+The `dappnodesdk` build command will prepare the necessary files, build the docker image and upload the package directory to IPFS. The resulting IPFS hash will allow you to install and run the package without needing to create the APM Repo (more on that latter). This will allow you to test the package in any DAppNode before publishing the package. Make sure that you are connected to your DAppNode's VPN or Wi-Fi hotspot and run:
 
 ```
 $ dappnodesdk build
@@ -338,7 +338,7 @@ You can open the **install link** in your browser and install the package in you
 
 Once you have successfully tested the package using its IPFS hash, it's time to publish it.
 
-But what does it mean to publish a DNP? In DAppNode we favor the use of Aragon Package Manager (APM) smart contract. To publish a DNP means sending a transaction to the registry contract and link a Semver version to the IPFS hash of the manifest of the package.
+But what does it mean to publish a DNP? In DAppNode we use the Aragon Package Manager (APM) smart contract. To publish a DNP means sending a transaction to the registry contract and link a Semver version to the IPFS hash of the manifest of the package.
 
 Now, let's publish our DNP! The publish command does the build of the image and shows a transaction data to be able to publish the package. The first time it will create the repository. Otherwise, it will update it.
 
@@ -347,7 +347,7 @@ Now, let's publish our DNP! The publish command does the build of the image and 
 The script increases the current version of the repository based on the specified type (patch, minor, major), unless a version hasn't yet been published
 
 ```
-$ dappnodesdk publish < patch | minor | mayor >
+$ dappnodesdk publish < patch | minor | major >
 ```
 
 for more information about versioning check [semver](https://semver.org/)
