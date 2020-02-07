@@ -287,11 +287,40 @@ on the pool status website [Status](https://vipnode.org/status)
 
 ## 4. Build and test
 
-Once you have tackled all the issues try building the package. This command only generates the IPFS Hash to be able to install it without needing to create the APM Repo. It will allow you to test the package in any DAppNode before publishing the package.
+Now are package is ready for being tested locally in our DAppNode! 
+
+First, let's make sure the file directory is right. Your Vipnode DAppNode package directory should look like this:
+
+```
+DAppNodePackage-vipnode.dnp.dappnode.eth/
+├── build/
+│   └── Dockerfile
+├── avatar-vipnode.png
+├── dappnode_package.json
+├── docker-compose.yml
+├── getting-started.md
+├── setup-target.json
+├── setup-ui.json
+└── setup.schema.json
+```
+
+The `dappnodesdk` build command will prepare the necessary files, build the docker image and upload the package directory to IPFS. The resulting IPFS hash will allow you to install and run the package without needing to create the APM Repo (more on that latter). This will allow you to test the package in any DAppNode before publishing the package. Make sure that you are connected to your DAppNode's VPN and run
 
 ```
 $ dappnodesdk build
 ```
+
+The process can take several minutes depending on your internet connection and should end with an output similar to this
+
+```
+
+  DNP (DAppNode Package) built and uploaded 
+  Manifest hash : /ipfs/QmfDSDeK9fiWpB7tEAiFKzuXvcvJr7yPiYr2jZmto6ZPRa
+  Install link : http://my.dappnode/#/installer/%2Fipfs%2FQmfDSDeK9fiWpB7tEAiFKzuXvcvJr7yPiYr2jZmto6ZPRa
+
+```
+
+You can open the **install link** in your browser and install the package in your DAppNode.
 
 ## 5. Publish
 
