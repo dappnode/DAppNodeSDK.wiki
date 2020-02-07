@@ -2,13 +2,15 @@
 
 In this guide, we will walk you through creating the Vipnode DAppNode Package using the `dappnodesdk`. This package is great for learning for its simplicity and dependency on DAppNode's core DNPs.
 
-## The setup
+## 0. The setup
 
 Let's first set up and bootstrap our project:
 
 ```
 dappnodesdk init
 ```
+
+*Complete and explain initial options*
 
 ## 1. Understand your package
 
@@ -75,7 +77,7 @@ vipnode (...) --payout=${PAYOUT_ADDRESS}
 
 Now it's time to translate the above requirements into actual code. All DAppNode packages wrap a docker image, which is what we have to develop first.
 
-> This tutorial assumes you are confortable with Docker and docker-compose. If not, please watch a basic tutorial or refer to the official documentation.
+> This tutorial assumes you are comfortable with Docker and docker-compose. If not, please watch a basic tutorial or refer to the official documentation.
 
 ### 2.1. Write the Dockerfile
 
@@ -97,7 +99,7 @@ With these lines, the DAppNode integration is completed. The rest of the code is
 
 ### 2.2. Complete the docker-compose
 
-Extend the boilerplate docker-compose with this configuration options:
+Extend the boilerplate docker-compose with these configuration options:
 
 - Declare the environment variable `PAYOUT_ADDRESS` empty, which will be provided by the user during the installation.
 - Map the external volume of the DNP_ETHCHAIN `dncore_ethchaindnpdappnodeeth_identity` to the `/app/identity` path, which matches the path provided to the vipnode binary. Since we just need to read the key we make the volume read-only with `:ro`. Refer to the docker-compose documentation for the syntax used to declare the external volume.
@@ -125,11 +127,11 @@ To make sure the docker image builds without errors let's try to build before co
 $ docker-compose build
 ```
 
-If the build completed successfully continue to next step. Otherwise make sure there an typos in the files, troubleshoot possible docker errors or reach out to us.
+If the build completed successfully continue to next step. Otherwise make sure there typos in the files, troubleshoot possible docker errors or reach out to us.
 
 ## 3. Present your package
 
-Now that you have a working package you can add info and features to improve the UX your future DAppNode Package users. Next we will add the following items:
+Now that you have a working package you can add info and features to improve the UX your future DAppNode Package users. Next, we will add the following items:
 
 - **Manifest**: Help users understand what the package is about. It's used to identify the package and its descriptions are shown before installing
 - **Setup wizard** (optional): Help users configure the package. It's shown at installation time
@@ -177,7 +179,7 @@ Help users configure the package. You can declare the different configuration va
 
 - `setup.schema.json`: Declare which parameters should be shown in the setup wizard form, their name, description and validation options. For all `description` fields you can use markdown which will be rendered by https://github.com/rexxars/react-markdown.
 - `setup-ui.json` (optional): Add custom options affecting the display of `setup.schema.json`'s fields. See https://react-jsonschema-form.readthedocs.io for more details.
-- `setup-target.json`: Tell the DAppNode installer what configuration parameter is each field refering too. See below for available options
+- `setup-target.json`: Tell the DAppNode installer what configuration parameter is each field referring too. See below for available options
 
 > Note that this step is optional
 
@@ -218,7 +220,7 @@ Add custom options affecting the display of `setup.schema.json`'s fields. See ht
 
 #### `setup-target.json`
 
-Tell the DAppNode installer what configuration parameter is each field refering too. See below for available options
+Tell the DAppNode installer what configuration parameter is each field referring too. See below for available options
 
 ```json
 {
@@ -240,7 +242,7 @@ Available `setup-target.json` options:
 }
 ```
 
-- `portMapping` target a port mapping. Must be declared also in the docker-compose in the `ports` section.
+- `portMapping` targets a port mapping. Must be declared also in the docker-compose in the `ports` section.
 
 ```json
 {
@@ -258,7 +260,7 @@ Available `setup-target.json` options:
 }
 ```
 
-- `fileUpload` allow users to upload a file to the provided path. Use this option if your package requires a keystore or a very specific configuration file that is easier to upload as a whole than with single environment variables. If you use this option users will see a file uploader in the Admin UI during the installation process. The file contents will be copied and available to the docker container before starting it for the first time.
+- `fileUpload` allows users to upload a file to the provided path. Use this option if your package requires a keystore or a very specific configuration file that is easier to upload as a whole than with single environment variables. If you use this option, users will see a file uploader in the Admin UI during the installation process. The file contents will be copied and available to the docker container before starting it for the first time.
 
 ```json
 {
@@ -295,9 +297,9 @@ $ dappnodesdk build
 
 Once you have successfully tested the package using its IPFS hash, it's time to publish it.
 
-But what does it mean to publish a DNP? In DAppNode we favour the use of Aragon Package Manager (APM) smart contract. To publish a DNP means sending transaction to the a registry contract and link a semver version to the IPFS hash of the manifest of the package.
+But what does it mean to publish a DNP? In DAppNode we favor the use of Aragon Package Manager (APM) smart contract. To publish a DNP means sending a transaction to the registry contract and link a Semver version to the IPFS hash of the manifest of the package.
 
-Now, let's publish our DNP! The publish command does the build of the image and shows a transaction data to be able to publish the package. The first time it will create the repository. Otherwise, it will update of it.
+Now, let's publish our DNP! The publish command does the build of the image and shows a transaction data to be able to publish the package. The first time it will create the repository. Otherwise, it will update it.
 
 **To be able to update a repository you must be the authorized dev.**
 
@@ -309,4 +311,4 @@ $ dappnodesdk publish < patch | minor | mayor >
 
 for more information about versioning check [semver](https://semver.org/)
 
-Please take into account that the package version is not the internal version of the package you want to upload. We use Aragon package manager, and it only lets starting with version 1 and increment one by one. Valid initial versions are `0.0.1`, `0.1.0` or `1.0.0`.
+Please take into account that the package version is not the internal version of the package you want to upload. We use the Aragon package manager, and it only lets starting with version 1 and increments one by one. Valid initial versions are `0.0.1`, `0.1.0` or `1.0.0`.
