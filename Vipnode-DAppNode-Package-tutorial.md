@@ -135,12 +135,15 @@ $ docker-compose build
 
 If the build completed successfully continue to next step. Otherwise make sure there typos in the files, troubleshoot possible docker errors or reach out to us.
 
-## 3. Present your package
+## 3. Polish your package
 
-Now that you have a working package you can add info and features to improve the UX your future DAppNode Package users. Next, we will add the following items:
+The package now should work, but that doesn't mean the users know how to use it! It's time to introduce features to improve the UX for your DAppNode Package (DNP) users. 
 
-- **Manifest**: Help users understand what the package is about. It's used to identify the package and its descriptions are shown before installing
-- **Setup wizard** (optional): Help users configure the package. It's shown at installation time
+Next, we will add the following items:
+
+- **Manifest** (mandatory): Help users understand what the package is about. It's used to identify the package and its descriptions are shown before installing
+- **Avatar** (mandatory): An image that will define your package
+- **Setup wizard** (optional, highly recommended if the package needs configuration): Help users configure the package. It's shown at installation time
 - **Getting started** (optional): Help users start using the package. It's shown after a successful installation
 
 ### 3.1. Write the manifest
@@ -181,13 +184,13 @@ To show this DAppNode package in the Admin UI it's mandatory to add an avatar to
 
 ### 3.3. Add a setup wizard
 
-Help users configure the package. You can declare the different configuration variables that the user must or should set. You can also add a description and validation logic to them. This component is built on top of https://github.com/rjsf-team/react-jsonschema-form and requires three distinct files:
+> This step is optional, but we highly recommend preparing the setup wizard as it can highly improve the usability of your package!
 
-- `setup.schema.json`: Declare which parameters should be shown in the setup wizard form, their name, description and validation options. For all `description` fields you can use markdown which will be rendered by https://github.com/rexxars/react-markdown.
-- `setup-ui.json` (optional): Add custom options affecting the display of `setup.schema.json`'s fields. See https://react-jsonschema-form.readthedocs.io for more details.
-- `setup-target.json`: Tell the DAppNode installer what configuration parameter is each field referring too. See below for available options
+The wizard helps users configure the package. You can declare the different configuration variables that the user must or should set. You can also add a description and validation logic to them. This component is built on top of https://github.com/rjsf-team/react-jsonschema-form and requires three distinct files:
 
-> Note that this step is optional
+- `setup.schema.json`: Declares which parameters should be shown in the setup wizard form, their name, description and validation options. For all `description` fields you can use markdown, which will be rendered by https://github.com/rexxars/react-markdown.
+- `setup-ui.json` (optional): Adds custom options affecting the display of `setup.schema.json`'s fields. See https://react-jsonschema-form.readthedocs.io for more details.
+- `setup-target.json`: Tells the DAppNode installer what configuration parameter is each field referring too. See below for available options
 
 #### `setup.schema.json`
 
@@ -277,9 +280,12 @@ Available `setup-target.json` options:
 
 ### 3.4. Add a getting started
 
-Help users start using the package. This file will be shown right after a successful installation and is dismissable by the user. You can use internal DAppNode links if applicable. The contents of this file will be rendered as markdown by https://github.com/rexxars/react-markdown.
+> This step is also optional
 
-> Note that this step is optional
+Once the user has installed the package, they might need some help to start using it. This file will be shown right after a successful installation, when the user enters the installed package, and is dismissable. 
+
+You can use internal DAppNode links if applicable. The contents of this file will be rendered as markdown by https://github.com/rexxars/react-markdown.
+
 
 #### `getting-started.md`
 
