@@ -1,6 +1,7 @@
 # DAppNode Package tutorial - Vipnode
 
-In this guide, we will walk you through creating the Vipnode DAppNode Package using the `dappnodesdk`. This package is great for learning for its simplicity and dependency on DAppNode's core DNPs.
+In this guide, we will walk you through creating the Vipnode DAppNode Package using the `dappnodesdk`. 
+The Vipnode package is great as a learning example because it's simple but includes some extra features like the dependency on DAppNode's core DNPs.
 
 ## 0. The setup
 
@@ -14,13 +15,13 @@ dappnodesdk init
 
 ## 1. Understand your package
 
-The first step is to understand what your DApp needs and what other P2P apps it depends on.
+Before we start, we need to understand what the DApp does and needs and what other P2P apps it depends on.
 
-In our case, the Vipnode DApp is an incentivization layer to connect full-nodes and light-nodes in exchange for micropayments. So its requirements are the following.
+The Vipnode DApp is an incentivization layer that allows full node operators to join a pool where light nodes can go to connect to full node slots, in exchange for micropayments. So in this case, the requirements are the following.
 
-#### A) Connect to an Ethereum full node
+#### A) Connection to an Ethereum full node
 
-It needs to connect to an Ethereum node via the JSON RPC to edit the whitelist of light nodes.
+It needs to connect to an Ethereum full node via the JSON RPC to edit the whitelist of light nodes. Aren't we lucky that DAppNode can have a full node?
 
 The Vipnode binary accepts a `--rpc` flag. We will use this to connect the DAppNode's full node available at the generalized URL `my.ethchain.dnp.dappnode.eth`.
 
@@ -31,7 +32,7 @@ vipnode (...) --rpc=http://my.ethchain.dnp.dappnode.eth:8545
 
 #### B) Read the node's key
 
-It needs to access the node key of the node to identify it.
+Once connected to the full node, it needs to access the node key in order to identify it.
 
 Accessing the nodekey can be done by giving the Vipnode docker container access to the ethchain's volume via an external docker volume. The ethchain's volume name is `dncore_ethchaindnpdappnodeeth_data` so we must declare the external docker volume mapping in the manifest, and tell the binary where to find the nodekey
 
