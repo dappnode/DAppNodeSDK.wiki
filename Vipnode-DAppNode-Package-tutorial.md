@@ -54,9 +54,9 @@ vipnode (...) --nodekey=/app/.ethchain/network/key
 
 #### C) Get a payout address
 
-It needs a payout address to send the rewards to.
+A third requirement is that it needs a payout address to send the rewards to - that is the micropayments that light clients will send for using the light client slots of the full node. 
 
-The payout address must be editable on the fly by the user. To allow that, it must be declared as an ENV which is shown in the ADMIN UI where the user can customize it at any point. To declare an ENV, add it in the manifest's field `image.environment` in array form and it will have an empty value as default. Then, consume the declared env in the Dockerfile's ENTRYPOINT.
+The payout address must be editable by the user, and the user needs to be able to change it whenever he/she wants. To accomplish that it must be declared as an ENV which is shown in the ADMIN UI where the user can customize it at any point. To declare an ENV, add it in the manifest's field `image.environment` in array form and it will have an empty value as default.
 
 ```js
 # dappnode_package.json
@@ -69,10 +69,15 @@ The payout address must be editable on the fly by the user. To allow that, it mu
 }
 ```
 
+Then, consume the declared env in the Dockerfile's ENTRYPOINT.
+
 ```
 # Dockerfile's ENTRYPOINT
 vipnode (...) --payout=${PAYOUT_ADDRESS}
 ```
+
+Note that this is an excellent field to **ask the user during the setup process of the package installation, using our setup wizard**. You will find more information on how to prepare this setup wizard in section 3.3 of this guide. 
+
 
 ## 2. Develop your package
 
