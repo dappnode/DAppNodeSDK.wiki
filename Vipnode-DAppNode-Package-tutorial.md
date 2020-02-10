@@ -342,7 +342,7 @@ But what does it mean to publish a DNP? In DAppNode we use the Aragon Package Ma
 
 Now, let's publish our DNP! The publish command does the build of the image and shows a transaction data to be able to publish the package. The first time it will create the repository. Otherwise, it will update it.
 
-**To be able to update a repository you must be the authorized dev.**
+**To be able to update a repository you must be the authorized dev**. The authorized dev Ethereum account is assigned when first deploying the APM repo of a package. When you deploy the APM repo of your package, the `dappnodesdk` will ask you to provide the authorized dev address.
 
 The script increases the current version of the repository based on the specified type (patch, minor, major), unless a version hasn't yet been published
 
