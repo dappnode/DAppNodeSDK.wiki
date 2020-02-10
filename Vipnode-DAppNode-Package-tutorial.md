@@ -5,17 +5,38 @@ The Vipnode package is great as a learning example because it's simple but inclu
 
 ## 0. The setup
 
-Let's first set up and bootstrap our project:
+If you haven't already, install the `dappnodesdk` package
+```
+npm install -g @dappnode/dappnodesdk
+```
+
+Set up and bootstrap our project. We recommend the naming convention of `DAppNodePackage-${package_name}`.
 
 ```
-dappnodesdk init
+mkdir DAppNodePackage-vipnode
+cd DAppNodePackage-vipnode
 ```
 
-*Complete and explain initial options*
+The `init` command will create a convenient basic starting point. To auto answer the init questions use the flag `-y`, you can edit the resulting information latter.
+
+```
+dappnodesdk init -y
+```
+
+The resulting file structure should be similar to
+
+```
+DAppNodePackage-vipnode.dnp.dappnode.eth/
+├── build/
+│   └── Dockerfile
+├── avatar-default.png
+├── dappnode_package.json
+└── docker-compose.yml
+```
 
 ## 1. Understand your package
 
-Before we start, we need to understand what the DApp does and needs and what other P2P apps it depends on.
+Before we start, we need to understand what our DApp does and needs and what other P2P apps it depends on.
 
 The Vipnode DApp is an incentivization layer that allows full node operators to join a pool where light nodes can go to connect to full node slots, in exchange for micropayments. So in this case, the requirements are the following.
 
