@@ -3,6 +3,13 @@
 In this guide, we will walk you through creating the Vipnode DAppNode Package using the `dappnodesdk`. 
 The Vipnode package is great as a learning example because it's simple but includes some extra features like the dependency on DAppNode's core DNPs.
 
+- [0. The setup](#0-the-setup)
+- [1. Understand your package](#1-understand-your-package)
+- [2. Develop your package](#2-develop-your-package)
+- [3. Polish your package](#3-polish-your-package)
+- [4. Build and test](#4-build-and-test)
+- [5. Publish](#5-publish)
+
 ## 0. The setup
 
 If you haven't already, install the `dappnodesdk` package
