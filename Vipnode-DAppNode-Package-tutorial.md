@@ -1,7 +1,7 @@
 # DAppNode Package tutorial - Vipnode
 
-In this guide, we will walk you through creating the Vipnode DAppNode Package using the `dappnodesdk`. 
-The Vipnode package is great as a learning example because it's simple but includes some extra features like the dependency on DAppNode's core DNPs.
+In this guide, we will walk you through creating the Vipnode DAppNode Package using the `dappnodesdk`.
+The Vipnode package is great as a learning example because it's simple but includes some extra features like the dependency on DAppNode's core packages.
 
 - [0. The setup](#0-the-setup)
 - [1. Understand your package](#1-understand-your-package)
@@ -13,6 +13,7 @@ The Vipnode package is great as a learning example because it's simple but inclu
 ## 0. The setup
 
 If you haven't already, install the `dappnodesdk` package
+
 ```
 npm install -g @dappnode/dappnodesdk
 ```
@@ -33,7 +34,7 @@ dappnodesdk init -y
 The resulting file structure should be similar to
 
 ```
-DAppNodePackage-vipnode.dnp.dappnode.eth/
+DAppNodePackage-vipnode/
 ├── build/
 │   └── Dockerfile
 ├── avatar-default.png
@@ -43,69 +44,31 @@ DAppNodePackage-vipnode.dnp.dappnode.eth/
 
 ## 1. Understand your package
 
-Before we start, we need to understand what our DApp does and needs and what other P2P apps it depends on.
+Before we start, we need to understand what our DApp does, what does it need, and what other P2P DApps it depends on.
 
-The Vipnode DApp is an incentivization layer that allows full node operators to join a pool where light nodes can go to connect to full node slots, in exchange for micropayments. So in this case, the requirements are the following.
+> The Vipnode DApp is an incentivization layer that allows full node operators to join a pool where light nodes can go to connect to full node slots, in exchange for micropayments.
+
+So in this case, the requirements are the following:
 
 #### A) Connection to an Ethereum full node
 
-It needs to connect to an Ethereum full node via the JSON RPC to edit the whitelist of light nodes. Aren't we lucky that DAppNode can have a full node?
+It needs to connect to an Ethereum full node via the JSON RPC to edit the whitelist of light nodes. Aren't we lucky that DAppNode already has a full node?
 
 The Vipnode binary accepts a `--rpc` flag. We will use this to connect the DAppNode's full node available at the generalized URL `my.ethchain.dnp.dappnode.eth`.
-
-```
-# Dockerfile's ENTRYPOINT
-vipnode (...) --rpc=http://my.ethchain.dnp.dappnode.eth:8545
-```
 
 #### B) Read the node's key
 
 Once connected to the full node, it needs to access the node key in order to identify it.
 
-Accessing the nodekey can be done by giving the Vipnode docker container access to the ethchain's volume via an external docker volume. The ethchain's volume name is `dncore_ethchaindnpdappnodeeth_data` so we must declare the external docker volume mapping in the manifest, and tell the binary where to find the nodekey
-
-```js
-# dappnode_package.json
-{
-  ...
-  "image": {
-    ...
-    "external_vol": [ "dncore_ethchaindnpdappnodeeth_data:/app/.ethchain:ro" ]
-  },
-}
-```
-
-```
-# Dockerfile's ENTRYPOINT
-vipnode (...) --nodekey=/app/.ethchain/network/key
-```
+Accessing the nodekey can be done by giving the Vipnode docker container access to the DAppNode's fullnode DAppNode Package (ETHCHAIN) volume via an external docker volume. The ethchain's volume name is `dncore_ethchaindnpdappnodeeth_identity` so we must map it to our package and tell the vipnode binary where to find the nodekey.
 
 #### C) Get a payout address
 
-A third requirement is that it needs a payout address to send the rewards to - that is the micropayments that light clients will send for using the light client slots of the full node. 
+A third requirement is that it needs a payout address to send the rewards to - that is the micropayments that light clients will send for using the light client slots of the full node.
 
-The payout address must be editable by the user, and the user needs to be able to change it whenever he/she wants. To accomplish that it must be declared as an ENV which is shown in the ADMIN UI where the user can customize it at any point. To declare an ENV, add it in the manifest's field `image.environment` in array form and it will have an empty value as default.
+The payout address must be editable by the user, and the user needs to be able to change it whenever he/she wants. To accomplish that, it must be declared as an ENV which is shown in the ADMIN UI where the user can customize it at any point. Then, we will feed this ENV to the vipnode binary. We will name `PAYOUT_ADDRESS` for simplicity.
 
-```js
-# dappnode_package.json
-{
-  ...
-  "image": {
-    ...
-    "environment": [ "PAYOUT_ADDRESS=" ]
-  },
-}
-```
-
-Then, consume the declared env in the Dockerfile's ENTRYPOINT.
-
-```
-# Dockerfile's ENTRYPOINT
-vipnode (...) --payout=${PAYOUT_ADDRESS}
-```
-
-Note that this is an excellent field to **ask the user during the setup process of the package installation, using our setup wizard**. You will find more information on how to prepare this in the [add a setup wizard](#33-add-a-setup-wizard) section of this guide. 
-
+Note that this is an excellent field to **ask the user during the setup process of the package installation, using our setup wizard**. You will find more information on how to prepare this in the [add a setup wizard](#33-add-a-setup-wizard) section of this guide.
 
 ## 2. Develop your package
 
@@ -129,14 +92,12 @@ ENTRYPOINT vipnode agent -vv \
   --nodekey=/app/identity/nodekey
 ```
 
-With these lines, the DAppNode integration is completed. The rest of the code is inherited from the default Vipnode build.
-
 ### 2.2. Complete the docker-compose
 
 Extend the boilerplate docker-compose with these configuration options:
 
-- Declare the environment variable `PAYOUT_ADDRESS` empty, which will be provided by the user during the installation through the setup wizard or later in the configuration tab of the package, where the Environment Variables can be changed.
-- Map the external volume of the DNP_ETHCHAIN `dncore_ethchaindnpdappnodeeth_identity` to the `/app/identity` path, which matches the path provided to the vipnode binary. Since we just need to read the key we make the volume read-only with `:ro`. Refer to the docker-compose documentation for the syntax used to declare the external volume.
+- B) Map the external volume of the DNP_ETHCHAIN `dncore_ethchaindnpdappnodeeth_identity` to the `/app/identity` path, which matches the path provided to the vipnode binary. Since we just need to read the key we make the volume read-only with `:ro`. Refer to the docker-compose documentation for the syntax used to declare the external volume.
+- C) Declare the environment variable `PAYOUT_ADDRESS` empty, which will be provided by the user during the installation through the setup wizard or later in the configuration tab of the package, where the Environment Variables can be changed.
 
 ```yaml
 version: "3.4"
@@ -165,7 +126,7 @@ If the build completed successfully continue to next step. Otherwise make sure t
 
 ## 3. Polish your package
 
-The package now should work, but that doesn't mean the users know how to use it! It's time to introduce features to improve the UX for your DAppNode Package (DNP) users. 
+The package now should work, but that doesn't mean the users know how to use it! It's time to introduce features to improve the UX for your DAppNode Package users.
 
 Next, we will add the following items:
 
@@ -176,7 +137,12 @@ Next, we will add the following items:
 
 ### 3.1. Write the manifest
 
-- Manifest (dappnode_package.json): The rest of the file adds useful metadata for the user such as describing the DNP and useful links.
+This file declares your DAppNode package. All mandatory metadata was filled when running `dappnodesdk init`. However, you are highly encouraged to fill the following fields that will show up before installing the package:
+
+- `upstreamVersion`: What's the version of the underlying software being wrapped
+- `shortDescription`: 6-8 word hook description
+- `description`: Detailed description, allows markdown
+- `author`: Package author, please format as `${name} <${email}> (${github URL})`
 
 ```json
 {
@@ -310,12 +276,11 @@ Available `setup-target.json` options:
 
 ### 3.4. Add a getting started
 
-> This step is also optional
+> This step is optional
 
-Once the user has installed the package, they might need some help to start using it. This file will be shown right after a successful installation, when the user enters the installed package, and is dismissable. 
+Once the user has installed the package, they might need some help to start using it. This file will be shown right after a successful installation, when the user enters the installed package, and is dismissable.
 
 You can use internal DAppNode links if applicable, or guide the users to video tutorials you might have, external websites, etc. The contents of this file will be rendered as markdown by https://github.com/rexxars/react-markdown.
-
 
 #### `getting-started.md`
 
@@ -329,7 +294,7 @@ on the pool status website [Status](https://vipnode.org/status)
 
 ## 4. Build and test
 
-Now are package is ready for being tested locally in our DAppNode! 
+Now your package is ready for being tested locally in your DAppNode!
 
 First, let's make sure the file directory is right. Your Vipnode DAppNode package directory should look like this:
 
@@ -356,7 +321,7 @@ The process can take several minutes depending on your internet connection and s
 
 ```
 
-  DNP (DAppNode Package) built and uploaded 
+  DNP (DAppNode Package) built and uploaded
   Manifest hash : /ipfs/QmfDSDeK9fiWpB7tEAiFKzuXvcvJr7yPiYr2jZmto6ZPRa
   Install link : http://my.dappnode/#/installer/%2Fipfs%2FQmfDSDeK9fiWpB7tEAiFKzuXvcvJr7yPiYr2jZmto6ZPRa
 
@@ -368,9 +333,9 @@ You can open the **install link** in your browser and install the package in you
 
 Once you have successfully tested the package using its IPFS hash, it's time to publish it.
 
-But what does it mean to publish a DNP? In DAppNode we use the Aragon Package Manager (APM) smart contract. To publish a DNP means sending a transaction to the registry contract and link a Semver version to the IPFS hash of the manifest of the package.
+But what does it mean to publish a DAppNode package? In DAppNode we use the Aragon Package Manager (APM) smart contract. To publish a DAppNode package means sending a transaction to the registry contract and link a Semver version to the IPFS hash of the manifest of the package.
 
-Now, let's publish our DNP! The publish command does the build of the image and shows a transaction data to be able to publish the package. The first time it will create the repository. Otherwise, it will update it.
+Now, let's publish our DAppNode package! The publish command does the build of the image and shows a transaction data to be able to publish the package. The first time it will create the repository. Otherwise, it will update it.
 
 **To be able to update a repository you must be the authorized dev**. The authorized dev Ethereum account is assigned when first deploying the APM repo of a package. When you deploy the APM repo of your package, the `dappnodesdk` will ask you to provide the authorized dev address.
 
