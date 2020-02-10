@@ -97,7 +97,7 @@ Then, consume the declared env in the Dockerfile's ENTRYPOINT.
 vipnode (...) --payout=${PAYOUT_ADDRESS}
 ```
 
-Note that this is an excellent field to **ask the user during the setup process of the package installation, using our setup wizard**. You will find more information on how to prepare this setup wizard in section 3.3 of this guide. 
+Note that this is an excellent field to **ask the user during the setup process of the package installation, using our setup wizard**. You will find more information on how to prepare this in the [add a setup wizard](#33-add-a-setup-wizard) section 3.3 of this guide. 
 
 
 ## 2. Develop your package
