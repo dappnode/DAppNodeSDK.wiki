@@ -54,7 +54,7 @@ services:
   demo.public.dappnode.eth:
     ...
     environment:
-      USERNAME:
+      - "USERNAME="
 ```
 
 So the user can provide this variable in a UX friendly way add a setup wizard. Create a `setup-wizard.json` file in the project root:
@@ -96,10 +96,12 @@ DNP (DAppNode Package) built and uploaded
   Install link : http://my.dappnode/#/installer/%2Fipfs%2FQmfDSDeK9fiWpB7tEAiFKzuXvcvJr7yPiYr2jZmto6ZPRa
 ```
 
-You can open the **install link** in your browser and install the package in your DAppNode.
+You can open the **install link** in your browser and install the package in your DAppNode. Click the **INSTALL** button and you should see a setup wizard view similar to this.
 
----
+![demo-sdk-enter-username](https://i.ibb.co/Bck41qy/demo-sdk-enter-username.png)
 
-*TODO*:
-- Show screen captures of the install process
-- Show screen captures of managing the package and seeing the logs with the custom name
+Provide the username, click submit and the package should install. After successful installation, go to the logs tab and you should see logs similar to this with your custom username.
+
+![demo-sdk-view-username](https://i.ibb.co/z7W0kgk/demo-sdk-view-username.png)
+
+That wraps up our basic tutorial about the development flow of the dappnodesdk.
